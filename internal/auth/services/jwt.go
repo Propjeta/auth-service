@@ -1,0 +1,39 @@
+package service
+
+import (
+	"os"
+
+	"auth-service/pkg/crypto/signing"
+	redis "auth-service/pkg/infrastructure/cache"
+	"auth-service/pkg/infrastructure/log"
+	"auth-service/pkg/jwt"
+
+	"github.com/go-playground/validator/v10"
+)
+
+// jwtManagers holds the necessary jwt creation objects for the application.
+type jwtManagers struct {
+	authentication jwt.Manager[jwt.AuthClaims]
+}
+
+// createJWTManagers : will create and return a the necessary jwt creation objects for the application.
+func createJWTManagers(logger log.Logger, cacher redis.Cacher, v *validator.Validate) jwtManagers {
+	// Load in the public and private keys.
+	keys := signing.MustLoad(
+		os.Getenv("ed25519PublicKey"),
+		os.Getenv("ed25519PrivateKey"),
+	)
+	// Create the authentication jwt manager.
+	authentication := jwt.NewED25519Manager(jwt.InitStruct{
+		Issuer:    "AuthService",
+		Subject:   "authentication",
+		PublicKey: keys.PublicKey, PrivateKey: keys.PrivateKey,
+		Cache: cacher, Log: logger,
+		V: v,
+	})
+
+	// Return a struct of all the jwt objects.
+	return jwtManagers{
+		authentication: authentication,
+	}
+}
