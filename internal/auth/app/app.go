@@ -1,5 +1,5 @@
-// Package app is the application layer of the property microservice.
-// It encapsulates the business logic for processing property and owner commands and queries.
+// Package app is the application layer of the authentication microservice.
+// It encapsulates the business logic for processing authentication commands and queries.
 // The design follows Clean Architecture principles using DDD Lite and CQRS patterns.
 // The Application struct aggregates the available command and query handlers.
 package app
