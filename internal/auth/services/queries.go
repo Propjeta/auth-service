@@ -4,6 +4,6 @@ import (
 	"auth-service/internal/auth/app"
 )
 
-func (d Dependencies) createQueries() app.Queries {
+func (d dependencies) createQueries() app.Queries {
 	return app.Queries{}
 }

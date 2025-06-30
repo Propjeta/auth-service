@@ -4,6 +4,6 @@ import (
 	"auth-service/internal/auth/app"
 )
 
-func (d Dependencies) createCommands() app.Commands {
+func (d dependencies) createCommands() app.Commands {
 	return app.Commands{}
 }
