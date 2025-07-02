@@ -9,6 +9,8 @@ var (
 	ErrPermissionDenied = NewSimple("permission denied")
 	// ErrTokenAlgoMissMatch: The token algorithm miss matches.
 	ErrTokenAlgoMissMatch = NewSimple("JWT Verification Failed Algo miss match")
+	// ErrIncorrectPassword: The password provided is incorrect.
+	ErrIncorrectPassword = NewSimple("incorrect password")
 )
 
 // Factory: The errors below are related to Factory method's.
