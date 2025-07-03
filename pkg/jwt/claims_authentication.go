@@ -8,9 +8,8 @@ type AuthClaims struct {
 
 	UUID string `json:"uuid" validate:"required,uuid4"`
 
-	Iss    string `json:"iss"  validate:"required,alpha"`
-	Sub    string `json:"sub"  validate:"required,alpha"`
-	Server string `json:"server" validate:"required,alpha"`
+	Iss string `json:"iss"  validate:"required,alpha"`
+	Sub string `json:"sub"  validate:"required,alpha"`
 
 	Scopes scopes.Scopes `bson:"Scopes"`
 

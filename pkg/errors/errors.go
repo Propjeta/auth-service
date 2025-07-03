@@ -9,8 +9,26 @@ var (
 	ErrPermissionDenied = NewSimple("permission denied")
 	// ErrTokenAlgoMissMatch: The token algorithm miss matches.
 	ErrTokenAlgoMissMatch = NewSimple("JWT Verification Failed Algo miss match")
+	// ErrTokenInvalid: The token is invalid.
+	ErrTokenInvalid = NewSimple("JWT Verification Failed Token is invalid")
+	// ErrTokenExpired: The token is expired.
+	ErrTokenExpired = NewSimple("JWT Verification Failed Token is expired")
+	// ErrTokenBlacklisted: The token is blacklisted.
+	ErrTokenBlacklisted = NewSimple("JWT Verification Failed Token is blacklisted")
 	// ErrIncorrectPassword: The password provided is incorrect.
 	ErrIncorrectPassword = NewSimple("incorrect password")
+	// ErrUserAlreadyVerified: The user is already verified.
+	ErrUserAlreadyVerified = NewSimple("user already verified")
+	// ErrUserNotFound: The user was not found.
+	ErrUserNotFound = NewSimple("user not found")
+	// ErrUserAlreadyExists: The user already exists.
+	ErrUserAlreadyExists = NewSimple("user already exists")
+	// ErrUserNotVerified: The user is not verified.
+	ErrUserNotVerified = NewSimple("user not verified")
+	// ErrUserNotActive: The user is not active.
+	ErrUserNotActive = NewSimple("user not active")
+	// ErrUserCannotLogin: The user cannot login, the user is not active or not verified.
+	ErrUserCannotLogin = NewSimple("user cannot login, user is not active or not verified")
 )
 
 // Factory: The errors below are related to Factory method's.
