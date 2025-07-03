@@ -8,7 +8,7 @@ import (
 	"auth-service/pkg/infrastructure/log"
 	"context"
 
-	"github.com/gofrs/uuid"
+	"github.com/google/uuid"
 )
 
 var _ user.Repository = (*UserRepositoryPostgresImpl)(nil)

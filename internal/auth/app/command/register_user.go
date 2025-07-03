@@ -10,9 +10,9 @@ import (
 )
 
 type RegisterUserCommand struct {
-	UserID      string `json:"user_id"`
-	Email       string `json:"email" validate:"required,email"`
-	NewPassword string `json:"new_password"`
+	UserID   string `json:"user_id"`
+	Email    string `json:"email" validate:"required,email"`
+	Password string `json:"new_password"`
 }
 
 type RegisterUserHandler decorator.CommandHandler[RegisterUserCommand]
@@ -50,7 +50,7 @@ func (rph *RegisterUserHandlerImpl) Handle(
 		user.NewUserParams{
 			ID:       cmd.UserID,
 			Email:    cmd.Email,
-			Password: cmd.NewPassword,
+			Password: cmd.Password,
 		},
 	); err != nil {
 		return err

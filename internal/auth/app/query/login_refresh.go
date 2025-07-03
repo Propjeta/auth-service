@@ -36,12 +36,12 @@ func NewLoginRefreshHandler(
 	logger log.Logger,
 	validator *validator.Validate,
 	jwt jwt.Manager[jwt.AuthClaims],
-) LoginHandler {
+) LoginRefreshHandler {
 	if userRepo == nil {
 		panic("nil user repository")
 	}
 	return decorator.ApplyQueryDecorators(
-		LoginHandlerImpl{
+		LoginRefreshHandlerImpl{
 			repository: userRepo,
 			logger:     logger,
 			validator:  validator,
