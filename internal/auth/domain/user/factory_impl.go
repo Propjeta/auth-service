@@ -10,7 +10,7 @@ var _ Factory[any] = (*FactoryImpl[any])(nil)
 
 // Factory is a struct that creates and validates the model.
 type FactoryImpl[databaseID comparable] struct {
-	NewID             func() (string, error)
+	NewID             func() string
 	mapToDomainFunc   func(databaseID) (string, error)
 	mapToDatabaseFunc func(string) (databaseID, error)
 	mapToDomain       func(mapper func(databaseID) (string, error), his Model[databaseID]) (*User, error)
@@ -21,7 +21,7 @@ type FactoryImpl[databaseID comparable] struct {
 // NewFactory creates a new Factory with the given configuration and returns an error if the configuration is invalid.
 func NewFactory[databaseID comparable](
 	v *validator.Validate,
-	newID func() (string, error),
+	newID func() string,
 	mappingFunc func(databaseID) (string, error),
 	mapHistory func(mappingFunc func(databaseID) (string, error), databaseModel Model[databaseID]) (*User, error),
 	mapToDatabaseFunc func(string) (databaseID, error),
@@ -39,7 +39,7 @@ func NewFactory[databaseID comparable](
 
 // MustNewFactory creates a new Factory with the given configuration and panics if the configuration is invalid.
 func MustNewFactory[databaseID comparable](
-	v *validator.Validate, newID func() (string, error),
+	v *validator.Validate, newID func() string,
 	mappingFunc func(databaseID) (string, error),
 	mapHistory func(mappingFunc func(databaseID) (string, error), databaseModel Model[databaseID]) (*User, error),
 	mapToDatabaseFunc func(string) (databaseID, error),
@@ -73,7 +73,7 @@ func (fi FactoryImpl[databaseID]) New(
 		IsActive:   true,
 		Metadata: Metadata{
 			CreatedAt: time.Now(),
-			UpdatedAt: time.Time{},
+			UpdatedAt: time.Now(),
 		},
 	}
 	if err := userModel.ChangePassword(params.Password); err != nil {

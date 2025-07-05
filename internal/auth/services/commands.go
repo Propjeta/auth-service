@@ -5,7 +5,7 @@ import (
 	"auth-service/internal/auth/app/command"
 )
 
-func (d dependencies) createCommands() app.Commands {
+func (d Dependencies) createCommands() app.Commands {
 	return app.Commands{
 		RegisterUser: command.NewRegisterUserHandler(
 			d.Repo.UserRepository,

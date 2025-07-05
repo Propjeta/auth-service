@@ -10,9 +10,9 @@ import (
 )
 
 type RegisterUserCommand struct {
-	UserID   string `json:"user_id"`
+	UserID   string `json:"user_id" validate:"required,uuid"`
 	Email    string `json:"email" validate:"required,email"`
-	Password string `json:"new_password"`
+	Password string `json:"new_password" validate:"required,min=8"`
 }
 
 type RegisterUserHandler decorator.CommandHandler[RegisterUserCommand]
@@ -31,7 +31,7 @@ func NewRegisterUserHandler(
 	if repository == nil {
 		panic("repository cannot be nil")
 	}
-	return decorator.ApplyCommandDecorators[RegisterUserCommand](
+	return decorator.ApplyCommandDecorators(
 		&RegisterUserHandlerImpl{
 			repository: repository,
 			validator:  validator,

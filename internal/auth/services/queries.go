@@ -5,7 +5,7 @@ import (
 	"auth-service/internal/auth/app/query"
 )
 
-func (d dependencies) createQueries() app.Queries {
+func (d Dependencies) createQueries() app.Queries {
 	return app.Queries{
 		GetUserByEmail: query.NewGetUserByEmailHandler(
 			d.Repo.UserRepository,

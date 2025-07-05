@@ -15,14 +15,10 @@ func IDToString(id uuid.UUID) (string, error) {
 	return id.String(), nil
 }
 
-func NewID() (uuid.UUID, error) {
-	return uuid.NewUUID()
+func NewID() uuid.UUID {
+	return uuid.New()
 }
 
-func NewStringID() (string, error) {
-	newID, newIDErr := uuid.NewUUID()
-	if newIDErr != nil {
-		return "", newIDErr
-	}
-	return newID.String(), nil
+func NewStringID() string {
+	return uuid.New().String()
 }

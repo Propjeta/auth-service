@@ -7,11 +7,10 @@ import (
 // New : Creates and configures a new config object from environmental variables.
 func New() Config {
 	return Config{
-		Backend:       createBackendConfig(),
-		Database:      createDatabase(),
-		Gcloud:        createGoogleCloud(),
-		Caching:       createCaching(),
-		SchemeVersion: createSchemeVersion(),
+		Backend:  createBackendConfig(),
+		Database: createDatabase(),
+		Gcloud:   createGoogleCloud(),
+		Caching:  createCaching(),
 	}
 }
 func createBackendConfig() BackendStruct {
@@ -27,9 +26,7 @@ func createBackendConfig() BackendStruct {
 
 func createDatabase() DatabaseStruct {
 	return DatabaseStruct{
-		URI:      os.Getenv("mongoDBURI"),
-		Username: os.Getenv("mongoUser"),
-		Password: os.Getenv("mongoPass"),
+		URI: os.Getenv("postgresDBURI"),
 		CSFLE: CSFLE{
 			Email:      os.Getenv("service_account_email"),
 			PrivateKey: os.Getenv("service_account_private_key"),
@@ -56,12 +53,5 @@ func createCaching() CachingStruct {
 		Addr:     os.Getenv("redisAddress"),
 		Password: os.Getenv("redisPassword"),
 		DB:       0,
-	}
-}
-
-func createSchemeVersion() SchemeVersionStruct {
-	return SchemeVersionStruct{
-		AuthenticationUser: os.Getenv("SchemeVAuthUser"),
-		FactsFact:          os.Getenv("SchemeVFactsFact"),
 	}
 }

@@ -4,11 +4,10 @@ import "time"
 
 type Model[ID any] struct {
 	ID         ID        `db:"id" validate:"required,uuid"`
-	Username   string    `db:"username" validate:"required,min=3,max=32,alphanum"`
 	Email      string    `db:"email" validate:"required,email"`
 	Password   string    `db:"password" validate:"required,min=8" encrypt:"random"`
-	IsActive   bool      `db:"isActive" validate:"required"`
-	IsVerified bool      `db:"isVerified" validate:"required"`
+	IsActive   bool      `db:"is_active"`
+	IsVerified bool      `db:"is_verified"`
 	CreatedAt  time.Time `db:"created_at" validate:"required"`
 	UpdatedAt  time.Time `db:"updated_at" validate:"required"`
 }
@@ -39,8 +38,8 @@ type User struct {
 	ID         string   `validate:"required"`
 	Email      string   `validate:"required"`
 	Password   string   `validate:"required"`
-	IsVerified bool     `validate:"required"`
-	IsActive   bool     `validate:"required"`
+	IsVerified bool     `validate:"omitempty"`
+	IsActive   bool     `validate:"omitempty"`
 	Metadata   Metadata `validate:"required"`
 }
 

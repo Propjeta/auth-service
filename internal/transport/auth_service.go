@@ -20,10 +20,7 @@ func (mas *MyAuthService) RegisterUser(
 	ctx context.Context,
 	req *proto.RegisterUserRequest,
 ) (*proto.RegisterUserResponse, error) {
-	newID, newIDErr := database.NewStringID()
-	if newIDErr != nil {
-		return nil, newIDErr
-	}
+	newID := database.NewStringID()
 
 	if registerErr := mas.AppService.RegisterUser(
 		ctx,

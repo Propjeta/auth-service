@@ -2,17 +2,12 @@ package configs
 
 // Config : A config struct.
 type Config struct {
-	Database      DatabaseStruct
-	Backend       BackendStruct
-	SchemeVersion SchemeVersionStruct
-	Gcloud        GoogleCloudStruct
-	Caching       CachingStruct
+	Database DatabaseStruct
+	Backend  BackendStruct
+	Gcloud   GoogleCloudStruct
+	Caching  CachingStruct
 }
 
-type SchemeVersionStruct struct {
-	AuthenticationUser string
-	FactsFact          string
-}
 type ServicesStruct struct {
 }
 
@@ -26,10 +21,8 @@ type BackendStruct struct {
 }
 
 type DatabaseStruct struct {
-	URI      string
-	Username string
-	Password string
-	CSFLE    CSFLE
+	URI   string
+	CSFLE CSFLE
 }
 
 type CSFLE struct {

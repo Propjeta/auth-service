@@ -9,7 +9,7 @@ import (
 	"github.com/go-playground/validator/v10"
 )
 
-type dependencies struct {
+type Dependencies struct {
 	Clients client
 	Repo    repositories
 	Factory factories
@@ -28,7 +28,7 @@ func NewApplication(config configs.Config) app.Application {
 	}
 }
 
-func BuildDependencies(config configs.Config) dependencies {
+func BuildDependencies(config configs.Config) Dependencies {
 	// Creates a new logger for the applications.
 	logger := log.NewZapImpl(&config.Backend)
 	// Creates a new cacher for the application.
@@ -37,7 +37,7 @@ func BuildDependencies(config configs.Config) dependencies {
 	validator := validator.New()
 	// return the dependency object.
 	factories := createFactories(logger, validator, &config)
-	return dependencies{
+	return Dependencies{
 		Config:  config,
 		L:       logger,
 		Cacher:  cacher,
