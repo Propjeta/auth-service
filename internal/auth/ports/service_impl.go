@@ -75,11 +75,13 @@ func (s *ServiceImpl) ResetPassword(
 
 func (s *ServiceImpl) VerifyUser(
 	ctx context.Context,
-	id string,
+	token string,
 ) error {
 	return s.App.Commands.VerifyUser.Handle(
 		ctx,
-		id,
+		command.VerifyUserCommand{
+			Token: token,
+		},
 	)
 }
 
@@ -96,6 +98,22 @@ func (s *ServiceImpl) Login(
 		},
 	)
 	return res.SessionToken, res.RefreshToken, err
+}
+
+func (s *ServiceImpl) Logout(
+	ctx context.Context,
+	userID string,
+	sessionToken string,
+	refreshToken string,
+) error {
+	return s.App.Commands.Logout.Handle(
+		ctx,
+		command.LogoutCommand{
+			UserID:       userID,
+			SessionToken: sessionToken,
+			RefreshToken: refreshToken,
+		},
+	)
 }
 
 func (s *ServiceImpl) RefreshLogin(

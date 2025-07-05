@@ -26,6 +26,13 @@ func (d dependencies) createCommands() app.Commands {
 			d.Repo.UserRepository,
 			d.V,
 			d.L,
+			d.Jwt.authentication,
+		),
+		Logout: command.NewLogoutHandler(
+			d.Repo.UserRepository,
+			d.V,
+			d.L,
+			d.Jwt.authentication,
 		),
 	}
 }

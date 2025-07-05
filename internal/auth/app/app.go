@@ -22,6 +22,7 @@ type Commands struct {
 	DeleteUser    command.DeleteUserHandler
 	ResetPassword command.ResetPasswordHandler
 	VerifyUser    command.VerifyUserHandler
+	Logout        command.LogoutHandler
 }
 
 // Queries holds the query handlers for retrieving property and owner information.

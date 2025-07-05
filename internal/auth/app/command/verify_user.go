@@ -3,43 +3,60 @@ package command
 import (
 	"auth-service/internal/auth/domain/user"
 	"auth-service/pkg/decorator"
+	"auth-service/pkg/errors"
+	"auth-service/pkg/errors/codes"
 	"auth-service/pkg/infrastructure/log"
+	"auth-service/pkg/jwt"
 	"context"
 
 	"github.com/go-playground/validator/v10"
 )
 
-type VerifyUserHandler decorator.CommandHandler[string]
+type VerifyUserCommand struct {
+	Token string `json:"token" validate:"required"`
+}
+
+type VerifyUserHandler decorator.CommandHandler[VerifyUserCommand]
 
 type VerifyUserHandlerImpl struct {
 	repository user.Repository
 	validator  *validator.Validate
 	log        log.Logger
+	jwt        jwt.Manager[jwt.AuthClaims]
 }
 
 func NewVerifyUserHandler(
 	repository user.Repository,
 	validator *validator.Validate,
 	log log.Logger,
+	jwt jwt.Manager[jwt.AuthClaims],
 ) VerifyUserHandler {
 	if repository == nil {
 		panic("repository cannot be nil")
 	}
-	return decorator.ApplyCommandDecorators[string](
+	return decorator.ApplyCommandDecorators(
 		&VerifyUserHandlerImpl{
 			repository: repository,
 			validator:  validator,
 			log:        log,
+			jwt:        jwt,
 		},
 		log,
 		validator,
 	)
 }
 
-func (rph *VerifyUserHandlerImpl) Handle(
-	c context.Context, id string,
+func (vuh *VerifyUserHandlerImpl) Handle(
+	c context.Context, cmd VerifyUserCommand,
 ) error {
-	if err := rph.repository.Verify(c, id); err != nil {
+	jwtClaims, err := vuh.jwt.Verify(cmd.Token)
+	if err != nil {
+		return errors.NewHandlerError(
+			err,
+			codes.InvalidArgument,
+		)
+	}
+	if err := vuh.repository.Verify(c, jwtClaims.ID); err != nil {
 		return err
 	}
 	return nil
