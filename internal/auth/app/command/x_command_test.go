@@ -45,4 +45,11 @@ func TestCommandTestSuite(t *testing.T) {
 		validator:  v,
 		ServiceDep: s,
 	})
+	suite.Run(t, &ResetPasswordUserTestSuite{
+		ctx:        context.Background(),
+		log:        log,
+		config:     config,
+		validator:  v,
+		ServiceDep: s,
+	})
 }
