@@ -21,6 +21,7 @@ type Finder[DomainModel any] interface {
 	FindOneByID(ctx context.Context, id string) (*DomainModel, error)
 	FindMany(ctx context.Context, filter map[string]any) ([]DomainModel, error)
 	FindManyPaginated(ctx context.Context, lastID string, sort, limit uint8) ([]DomainModel, error)
+	FindOneWithJoin(ctx context.Context, query string, args ...any) (*DomainModel, error)
 }
 
 var _ Finder[any] = (*FinderPostgresImpl[any, any])(nil)
@@ -196,4 +197,22 @@ func (fpi *FinderPostgresImpl[DomainModel, DatabaseModel]) FindManyPaginated(
 		"Result": domainModels,
 	})
 	return domainModels, nil
+}
+
+func (fpi *FinderPostgresImpl[DomainModel, DatabaseModel]) FindOneWithJoin(
+	ctx context.Context, query string, args ...any,
+) (*DomainModel, error) {
+	ctx, cancel := context.WithTimeout(ctx, 3*time.Second)
+	defer cancel()
+
+	var result DatabaseModel
+	if err := pgxscan.Get(ctx, fpi.pool, &result, query, args...); err != nil {
+		return nil, err
+	}
+
+	finalResult, mapErr := fpi.factory.ToDomain(result)
+	if mapErr != nil {
+		return nil, mapErr
+	}
+	return finalResult, nil
 }

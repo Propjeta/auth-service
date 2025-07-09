@@ -32,7 +32,7 @@ func NewDeleteUserHandler(
 	if repository == nil {
 		panic("repository cannot be nil")
 	}
-	return decorator.ApplyCommandDecorators[DeleteUserCommand](
+	return decorator.ApplyCommandDecorators(
 		&DeleteUserHandlerImpl{
 			repository: repository,
 			validator:  validator,
