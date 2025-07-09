@@ -19,6 +19,18 @@ type UserRepositoryPostgresImpl struct {
 	factory user.Factory[uuid.UUID]
 }
 
+func NewPostgresUserRepository(
+	log log.Logger,
+	user database.FinderInserterUpdaterRemoverPostgresImpl[user.User],
+	factory user.Factory[uuid.UUID],
+) *UserRepositoryPostgresImpl {
+	return &UserRepositoryPostgresImpl{
+		log:     log,
+		user:    user,
+		factory: factory,
+	}
+}
+
 // Delete implements user.Repository.
 func (u *UserRepositoryPostgresImpl) Delete(c context.Context, ID string) error {
 	if _, err := u.user.Remover.DeleteOneByID(c, ID); err != nil {
@@ -150,16 +162,4 @@ func (u *UserRepositoryPostgresImpl) Verify(c context.Context, ID string) error 
 	}
 
 	return nil
-}
-
-func NewPostgresUserRepository(
-	log log.Logger,
-	user database.FinderInserterUpdaterRemoverPostgresImpl[user.User],
-	factory user.Factory[uuid.UUID],
-) *UserRepositoryPostgresImpl {
-	return &UserRepositoryPostgresImpl{
-		log:     log,
-		user:    user,
-		factory: factory,
-	}
 }

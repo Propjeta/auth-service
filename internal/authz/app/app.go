@@ -4,6 +4,11 @@
 // The Application struct aggregates the available command and query handlers.
 package app
 
+import (
+	"auth-service/internal/authz/app/command"
+	"auth-service/internal/authz/app/query"
+)
+
 // Application is the entry point for the auth microservice application.
 // It groups the command and query handlers into separate categories.
 type Application struct {
@@ -13,8 +18,16 @@ type Application struct {
 
 // Commands holds the command handlers for processing property and owner actions.
 type Commands struct {
+	CreateRole   command.CreateRoleHandler
+	DeleteRole   command.DeleteRoleHandler
+	RegisterUser command.RegisterUserHandler
+	DeleteUser   command.DeleteUserHandler
 }
 
 // Queries holds the query handlers for retrieving property and owner information.
 type Queries struct {
+	GetRoleByID   query.GetRoleByIDHandler
+	GetUserByID   query.GetUserByIDHandler
+	GetRoleByName query.GetRoleByNameHandler
+	GetUserByRole query.GetUserByRoleHandler
 }
