@@ -1,7 +1,7 @@
 package transport
 
 import (
-	"auth-service/api/proto"
+	proto "auth-service/api/proto/auth"
 	"auth-service/internal/auth/ports"
 	"auth-service/pkg/errors"
 	"auth-service/pkg/helper/headers"

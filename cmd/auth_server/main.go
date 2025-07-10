@@ -3,9 +3,9 @@ package main
 import (
 	"net"
 
-	"auth-service/api/proto"
 	port "auth-service/internal/auth/ports"
 
+	proto "auth-service/api/proto/auth"
 	transport "auth-service/internal/transport"
 	"auth-service/pkg/configs"
 	interceptor "auth-service/pkg/infrastructure/grpc"

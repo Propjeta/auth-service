@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package authz_user_service;
+import "google/protobuf/empty.proto";
+
+option go_package = "auth-service/api/proto/gen;proto";
+
+message User {
+  string roleID = 1;
+  string userID = 2; // Unique user identifier
+}
+
+message RegisterUserRequest {
+  string roleID = 1;
+  string userID = 2;
+}
+
+message RegisterUserResponse {
+  string userID = 1; // Unique user identifier
+}
+
+message DeleteUserRequest {
+  string userID = 1; // Unique user identifier
+}
+
+message GetUserByIDRequest {
+  string userID = 1; // Unique user identifier
+}
+message GetUsersByRoleRequest {
+  string roleID = 1; // Unique role identifier
+}
+
+message GetUsersByRoleResponse {
+  repeated User users = 1; // List of users with the specified role
+}
+
+service AuthzUserService {
+  rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse);
+  rpc DeleteUser(DeleteUserRequest) returns (google.protobuf.Empty);
+  rpc GetUserByID(GetUserByIDRequest) returns (User);
+  rpc GetUsersByRole(GetUsersByRoleRequest) returns (GetUsersByRoleResponse);
+}

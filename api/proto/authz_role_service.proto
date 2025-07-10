@@ -1,0 +1,40 @@
+syntax = "proto3";
+
+package authz_role_service;
+import "google/protobuf/empty.proto";
+
+option go_package = "auth-service/api/proto/gen;proto";
+
+message Role {
+    string id = 1; // Unique role identifier
+    string name = 2; // Name of the role
+    repeated string permissions = 3; // List of permissions associated with the role
+}
+
+message CreateRoleRequest {
+    string name = 1;
+    repeated string permissions = 2; // List of permissions to assign to the role
+}
+
+message RegisterRoleResponse {
+    string id = 1; // Unique role identifier
+}
+
+message DeleteRoleRequest {
+    string id = 1; // Unique role identifier
+}
+
+message FindRoleByIDRequest {
+    string id = 1; // Unique role identifier
+}
+
+message FindRoleByNameRequest {
+    string name = 1; // Name of the role
+}
+
+service AuthzRoleService {
+    rpc CreateRole(CreateRoleRequest) returns (RegisterRoleResponse);
+    rpc DeleteRole(DeleteRoleRequest) returns (google.protobuf.Empty);
+    rpc FindRoleByID(FindRoleByIDRequest) returns (Role);
+    rpc FindRoleByName(FindRoleByNameRequest) returns (Role);
+}
