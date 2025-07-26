@@ -22,6 +22,10 @@ message RegisterUserResponse {
 
 message DeleteUserRequest {
   string id = 1;
+}
+
+message DeleteUserWithPasswordRequest {
+  string id = 1;
   string password = 2;
 }
 
@@ -69,6 +73,7 @@ message LoginRefreshResponse {
 service AuthService {
   rpc RegisterUser(RegisterUserRequest) returns (RegisterUserResponse);
   rpc DeleteUser(DeleteUserRequest) returns (google.protobuf.Empty);
+  rpc DeleteUserWithPassword(DeleteUserWithPasswordRequest) returns (google.protobuf.Empty);
   rpc ResetPassword(ResetPasswordRequest) returns (google.protobuf.Empty);
   rpc VerifyEmail(VerifyEmailRequest) returns (google.protobuf.Empty);
   rpc Logout(LogoutRequest) returns (google.protobuf.Empty);

@@ -48,11 +48,23 @@ func (s *ServiceImpl) RegisterUser(
 func (s *ServiceImpl) DeleteUser(
 	ctx context.Context,
 	id string,
-	password string,
 ) error {
 	return s.App.Commands.DeleteUser.Handle(
 		ctx,
 		command.DeleteUserCommand{
+			UserID: id,
+		},
+	)
+}
+
+func (s *ServiceImpl) DeleteUserWithPassword(
+	ctx context.Context,
+	id string,
+	password string,
+) error {
+	return s.App.Commands.DeleteUserWithPassword.Handle(
+		ctx,
+		command.DeleteUserWithPasswordCommand{
 			UserID:   id,
 			Password: password,
 		},

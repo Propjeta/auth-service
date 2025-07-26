@@ -24,14 +24,14 @@ type DeleteUserTestSuite struct {
 	log        log.Logger
 	config     configs.Config
 	validator  *validator.Validate
-	handler    command.DeleteUserHandler
-	params     command.DeleteUserCommand
+	handler    command.DeleteUserWithPasswordHandler
+	params     command.DeleteUserWithPasswordCommand
 	newParams  user.NewUserParams
 	ServiceDep service.Dependencies
 }
 
 func (s *DeleteUserTestSuite) SetupTest() {
-	s.params = command.DeleteUserCommand{
+	s.params = command.DeleteUserWithPasswordCommand{
 		UserID:   database.NewStringID(),
 		Password: "password123",
 	}
@@ -42,7 +42,7 @@ func (s *DeleteUserTestSuite) SetupTest() {
 		Password: s.params.Password,
 	}
 
-	s.handler = command.NewDeleteUserHandler(
+	s.handler = command.NewDeleteUserWithPasswordHandler(
 		s.ServiceDep.Repo.UserRepository,
 		s.validator,
 		s.log,

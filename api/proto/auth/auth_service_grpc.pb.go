@@ -20,15 +20,16 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	AuthService_RegisterUser_FullMethodName   = "/user_service.AuthService/RegisterUser"
-	AuthService_DeleteUser_FullMethodName     = "/user_service.AuthService/DeleteUser"
-	AuthService_ResetPassword_FullMethodName  = "/user_service.AuthService/ResetPassword"
-	AuthService_VerifyEmail_FullMethodName    = "/user_service.AuthService/VerifyEmail"
-	AuthService_Logout_FullMethodName         = "/user_service.AuthService/Logout"
-	AuthService_GetUser_FullMethodName        = "/user_service.AuthService/GetUser"
-	AuthService_GetUserByEmail_FullMethodName = "/user_service.AuthService/GetUserByEmail"
-	AuthService_Login_FullMethodName          = "/user_service.AuthService/Login"
-	AuthService_LoginRefresh_FullMethodName   = "/user_service.AuthService/LoginRefresh"
+	AuthService_RegisterUser_FullMethodName           = "/user_service.AuthService/RegisterUser"
+	AuthService_DeleteUser_FullMethodName             = "/user_service.AuthService/DeleteUser"
+	AuthService_DeleteUserWithPassword_FullMethodName = "/user_service.AuthService/DeleteUserWithPassword"
+	AuthService_ResetPassword_FullMethodName          = "/user_service.AuthService/ResetPassword"
+	AuthService_VerifyEmail_FullMethodName            = "/user_service.AuthService/VerifyEmail"
+	AuthService_Logout_FullMethodName                 = "/user_service.AuthService/Logout"
+	AuthService_GetUser_FullMethodName                = "/user_service.AuthService/GetUser"
+	AuthService_GetUserByEmail_FullMethodName         = "/user_service.AuthService/GetUserByEmail"
+	AuthService_Login_FullMethodName                  = "/user_service.AuthService/Login"
+	AuthService_LoginRefresh_FullMethodName           = "/user_service.AuthService/LoginRefresh"
 )
 
 // AuthServiceClient is the client API for AuthService service.
@@ -37,6 +38,7 @@ const (
 type AuthServiceClient interface {
 	RegisterUser(ctx context.Context, in *RegisterUserRequest, opts ...grpc.CallOption) (*RegisterUserResponse, error)
 	DeleteUser(ctx context.Context, in *DeleteUserRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
+	DeleteUserWithPassword(ctx context.Context, in *DeleteUserWithPasswordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	ResetPassword(ctx context.Context, in *ResetPasswordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	VerifyEmail(ctx context.Context, in *VerifyEmailRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Logout(ctx context.Context, in *LogoutRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
@@ -68,6 +70,16 @@ func (c *authServiceClient) DeleteUser(ctx context.Context, in *DeleteUserReques
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(emptypb.Empty)
 	err := c.cc.Invoke(ctx, AuthService_DeleteUser_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *authServiceClient) DeleteUserWithPassword(ctx context.Context, in *DeleteUserWithPasswordRequest, opts ...grpc.CallOption) (*emptypb.Empty, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(emptypb.Empty)
+	err := c.cc.Invoke(ctx, AuthService_DeleteUserWithPassword_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -150,6 +162,7 @@ func (c *authServiceClient) LoginRefresh(ctx context.Context, in *LoginRefreshRe
 type AuthServiceServer interface {
 	RegisterUser(context.Context, *RegisterUserRequest) (*RegisterUserResponse, error)
 	DeleteUser(context.Context, *DeleteUserRequest) (*emptypb.Empty, error)
+	DeleteUserWithPassword(context.Context, *DeleteUserWithPasswordRequest) (*emptypb.Empty, error)
 	ResetPassword(context.Context, *ResetPasswordRequest) (*emptypb.Empty, error)
 	VerifyEmail(context.Context, *VerifyEmailRequest) (*emptypb.Empty, error)
 	Logout(context.Context, *LogoutRequest) (*emptypb.Empty, error)
@@ -172,6 +185,9 @@ func (UnimplementedAuthServiceServer) RegisterUser(context.Context, *RegisterUse
 }
 func (UnimplementedAuthServiceServer) DeleteUser(context.Context, *DeleteUserRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteUser not implemented")
+}
+func (UnimplementedAuthServiceServer) DeleteUserWithPassword(context.Context, *DeleteUserWithPasswordRequest) (*emptypb.Empty, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method DeleteUserWithPassword not implemented")
 }
 func (UnimplementedAuthServiceServer) ResetPassword(context.Context, *ResetPasswordRequest) (*emptypb.Empty, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ResetPassword not implemented")
@@ -247,6 +263,24 @@ func _AuthService_DeleteUser_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(AuthServiceServer).DeleteUser(ctx, req.(*DeleteUserRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _AuthService_DeleteUserWithPassword_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteUserWithPasswordRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AuthServiceServer).DeleteUserWithPassword(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: AuthService_DeleteUserWithPassword_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AuthServiceServer).DeleteUserWithPassword(ctx, req.(*DeleteUserWithPasswordRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -391,6 +425,10 @@ var AuthService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteUser",
 			Handler:    _AuthService_DeleteUser_Handler,
+		},
+		{
+			MethodName: "DeleteUserWithPassword",
+			Handler:    _AuthService_DeleteUserWithPassword_Handler,
 		},
 		{
 			MethodName: "ResetPassword",

@@ -17,6 +17,11 @@ func (d Dependencies) createCommands() app.Commands {
 			d.V,
 			d.L,
 		),
+		DeleteUserWithPassword: command.NewDeleteUserWithPasswordHandler(
+			d.Repo.UserRepository,
+			d.V,
+			d.L,
+		),
 		ResetPassword: command.NewResetPasswordHandler(
 			d.Repo.UserRepository,
 			d.V,

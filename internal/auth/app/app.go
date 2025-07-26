@@ -18,11 +18,12 @@ type Application struct {
 
 // Commands holds the command handlers for processing property and owner actions.
 type Commands struct {
-	RegisterUser  command.RegisterUserHandler
-	DeleteUser    command.DeleteUserHandler
-	ResetPassword command.ResetPasswordHandler
-	VerifyUser    command.VerifyUserHandler
-	Logout        command.LogoutHandler
+	RegisterUser           command.RegisterUserHandler
+	DeleteUser             command.DeleteUserHandler
+	DeleteUserWithPassword command.DeleteUserWithPasswordHandler
+	ResetPassword          command.ResetPasswordHandler
+	VerifyUser             command.VerifyUserHandler
+	Logout                 command.LogoutHandler
 }
 
 // Queries holds the query handlers for retrieving property and owner information.

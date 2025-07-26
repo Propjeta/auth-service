@@ -97,7 +97,18 @@ func (mas *MyAuthService) DeleteUser(
 	ctx context.Context,
 	req *proto.DeleteUserRequest,
 ) (*emptypb.Empty, error) {
-	if deleteErr := mas.AppService.DeleteUser(
+	if deleteErr := mas.AppService.DeleteUser(ctx, req.Id); deleteErr != nil {
+		return nil, deleteErr
+	}
+
+	return &emptypb.Empty{}, nil
+}
+
+func (mas *MyAuthService) DeleteUserWithPassword(
+	ctx context.Context,
+	req *proto.DeleteUserWithPasswordRequest,
+) (*emptypb.Empty, error) {
+	if deleteErr := mas.AppService.DeleteUserWithPassword(
 		ctx,
 		req.Id,
 		req.Password,
